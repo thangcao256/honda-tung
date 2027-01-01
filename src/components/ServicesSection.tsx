@@ -285,10 +285,6 @@ export function ServicesSection({
             )}
           </div>
         )}
-
-        <p className="mt-6 text-xs leading-relaxed text-[#5A5F62]">
-          {copy.services.note}
-        </p>
       </div>
 
       <ServiceDetailModal
