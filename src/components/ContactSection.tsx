@@ -15,8 +15,7 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ copy, sharedContact }: ContactSectionProps) {
-  const { address, phone, workingHours, workingHoursTitle, placeholderNotice } =
-    copy.contact;
+  const { address, phone, workingHours, workingHoursTitle } = copy.contact;
 
   return (
     <section
@@ -26,8 +25,8 @@ export function ContactSection({ copy, sharedContact }: ContactSectionProps) {
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <div className="grid grid-cols-1 gap-6 border-b border-[#2E3234] pb-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
+          <div className="border-b border-[#2E3234] pb-10">
+            <div className="max-w-3xl">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#B82925]">
                   {copy.contact.sectionIndex}
@@ -43,12 +42,6 @@ export function ContactSection({ copy, sharedContact }: ContactSectionProps) {
               >
                 {copy.contact.headline}
               </h2>
-            </div>
-
-            <div className="lg:col-span-5">
-              <p className="border-l border-[#C99D28]/70 pl-3 text-xs leading-relaxed text-[#A4AAAE] sm:text-sm">
-                {placeholderNotice}
-              </p>
             </div>
           </div>
         </Reveal>
