@@ -3,7 +3,7 @@ import { bindings, defineConfig } from '@cloudflare/config';
 export default defineConfig({
   worker: {
     name: 'honda-tung',
-    compatibilityDate: '2027-01-01',
+    compatibilityDate: '2026-12-31',
     entrypoint: './worker/index.ts',
     domains: ['hondatung.store', 'www.hondatung.store'],
     observability: {
