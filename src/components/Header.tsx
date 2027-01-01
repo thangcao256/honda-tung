@@ -37,11 +37,22 @@ export function Header({
 
   useEffect(() => {
     if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMenuOpen(false);
+    };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
   }, [menuOpen]);
 
   const isSolidSurface = scrolled || menuOpen;
@@ -51,7 +62,23 @@ export function Header({
       : copy.a11y.switchToDarkLabel;
 
   return (
-    <header
+    <>
+      <AnimatePresence>
+        {menuOpen && (
+          <m.div
+            key="mobile-menu-backdrop"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setMenuOpen(false)}
+            className="fixed inset-0 z-30 bg-[#161819]/45 backdrop-blur-sm dark:bg-[#0B0C0D]/60 md:hidden"
+          />
+        )}
+      </AnimatePresence>
+
+      <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         isSolidSurface
           ? 'border-b border-[#D6D9D3] bg-[#F5F6F3]/95 text-[#161819] backdrop-blur-md dark:border-[#2C3135] dark:bg-[#141617]/95 dark:text-[#F5F6F3]'
@@ -227,6 +254,7 @@ export function Header({
           </m.nav>
         )}
       </AnimatePresence>
-    </header>
+      </header>
+    </>
   );
 }
