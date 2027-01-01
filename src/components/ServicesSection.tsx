@@ -218,7 +218,7 @@ export function ServicesSection({
                       height={756}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       objectPosition={group.imageFocalPosition}
-                      alt={`${group.titleVi} — ${group.titleEn}`}
+                      alt={locale === 'vi' ? group.titleVi : group.titleEn}
                       imgClassName="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                     <span className="absolute left-3 top-3 rounded-[2px] bg-[#181A1B]/90 px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.08em] text-[#C99D28] backdrop-blur-xs">
@@ -230,9 +230,11 @@ export function ServicesSection({
                     <h3 className="text-base font-semibold leading-snug text-[#161819] dark:text-[#F5F6F3] sm:text-lg">
                       {locale === 'vi' ? group.titleVi : group.titleEn}
                     </h3>
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#5A5F62] dark:text-[#9AA1A6]">
-                      {locale === 'vi' ? group.titleEn : group.titleVi}
-                    </p>
+                    {locale === 'vi' && (
+                      <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#5A5F62] dark:text-[#9AA1A6]">
+                        {group.titleEn}
+                      </p>
+                    )}
 
                     <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[#3F4346] dark:text-[#CFD4D7]">
                       {group.shortDesc[locale]}

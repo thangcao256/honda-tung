@@ -95,9 +95,11 @@ export function ServiceDetailModal({
                   <span className="inline-block rounded-[2px] bg-[#181A1B] px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.08em] text-[#C99D28] dark:border dark:border-[#2C3135]">
                     {group.code}
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#5A5F62] dark:text-[#9AA1A6]">
-                    {locale === 'vi' ? group.titleEn : group.titleVi}
-                  </span>
+                  {locale === 'vi' && (
+                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#5A5F62] dark:text-[#9AA1A6]">
+                      {group.titleEn}
+                    </span>
+                  )}
                 </div>
                 <h3
                   id="service-modal-title"
@@ -126,7 +128,7 @@ export function ServiceDetailModal({
                   height={756}
                   sizes="(max-width: 640px) 100vw, 672px"
                   objectPosition={group.imageFocalPosition}
-                  alt={`${group.titleVi} — ${group.titleEn}`}
+                  alt={locale === 'vi' ? group.titleVi : group.titleEn}
                   imgClassName="h-full w-full object-cover"
                 />
               </div>
