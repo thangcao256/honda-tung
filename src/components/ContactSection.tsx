@@ -157,7 +157,7 @@ export function ContactSection({ copy, sharedContact }: ContactSectionProps) {
             <div className="-mx-4 flex h-full flex-col overflow-hidden border-y border-[#2E3234] bg-[#222526] sm:mx-0 sm:rounded-[2px] sm:border">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E3234] bg-[#181A1B] px-4 py-3">
                 <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#F5F6F3]">
-                  HONDA TÙNG — Google Maps
+                  {copy.brand.shortName} — Google Maps
                 </span>
                 <span className="font-mono text-[11px] text-[#A4AAAE]">
                   {sharedContact.coordinates}

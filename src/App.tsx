@@ -127,7 +127,10 @@ export function App() {
     if (!isAdminPath(pathname)) {
       document.title = copy.meta.title;
     } else {
-      document.title = `${copy.brand.shortName} — Quản trị cấu hình`;
+      document.title =
+        locale === 'vi'
+          ? `${copy.brand.shortName} — Quản trị cấu hình`
+          : `${copy.brand.shortName} — Admin Configuration`;
     }
     try {
       window.localStorage.setItem(STORAGE_KEY, locale);
@@ -140,8 +143,8 @@ export function App() {
     return (
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-[#F5F6F3] font-mono text-xs text-[#5A5F62]">
-            Đang tải trang quản trị...
+          <div className="flex min-h-screen items-center justify-center bg-[#F5F6F3] font-mono text-xs text-[#5A5F62] dark:bg-[#141617] dark:text-[#9AA1A6]">
+            {locale === 'vi' ? 'Đang tải trang quản trị...' : 'Loading admin panel...'}
           </div>
         }
       >

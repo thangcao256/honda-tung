@@ -96,14 +96,14 @@ export function ServiceDetailModal({
                     {group.code}
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#5A5F62] dark:text-[#9AA1A6]">
-                    {group.titleEn}
+                    {locale === 'vi' ? group.titleEn : group.titleVi}
                   </span>
                 </div>
                 <h3
                   id="service-modal-title"
                   className="mt-2 text-lg font-semibold leading-snug text-[#161819] dark:text-[#F5F6F3] sm:text-xl"
                 >
-                  {group.titleVi}
+                  {locale === 'vi' ? group.titleVi : group.titleEn}
                 </h3>
               </div>
 

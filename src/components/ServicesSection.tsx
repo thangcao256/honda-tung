@@ -228,10 +228,10 @@ export function ServicesSection({
 
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="text-base font-semibold leading-snug text-[#161819] dark:text-[#F5F6F3] sm:text-lg">
-                      {group.titleVi}
+                      {locale === 'vi' ? group.titleVi : group.titleEn}
                     </h3>
                     <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#5A5F62] dark:text-[#9AA1A6]">
-                      {group.titleEn}
+                      {locale === 'vi' ? group.titleEn : group.titleVi}
                     </p>
 
                     <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[#3F4346] dark:text-[#CFD4D7]">
