@@ -35,7 +35,7 @@ function getInitialTheme(): ThemeMode {
   } catch {
     // Ignore storage access errors
   }
-  return 'light';
+  return 'dark';
 }
 
 function getInitialLocale(): Locale {
@@ -52,7 +52,7 @@ function getInitialLocale(): Locale {
   } catch {
     // Ignore storage access errors in restricted contexts
   }
-  return 'vi';
+  return 'en';
 }
 
 function isAdminPath(pathname: string): boolean {

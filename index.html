@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cửa hàng Honda Tùng — Sửa chữa, Bảo dưỡng & Phụ tùng Xe máy</title>
+    <title>Honda Tung Workshop — Motorcycle Repair, Maintenance & Spare Parts</title>
     <meta
       name="description"
-      content="Cửa hàng Honda Tùng — 431 Trần Hưng Đạo, Phường Bồng Sơn, Tỉnh Gia Lai. Sửa chữa, bảo dưỡng và phụ tùng xe máy Honda — Hotline/Zalo: 0988 189 872 / 0919 37 66 83."
+      content="Honda Tung Workshop — 431 Trần Hưng Đạo, Bồng Sơn Ward, Gia Lai Province. Motorcycle repair, maintenance & spare parts — Hotline/Zalo: 0988 189 872 / 0919 37 66 83."
     />
     <link rel="canonical" href="https://hondatung.store/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hondatung.store/" />
     <meta
       property="og:title"
-      content="Cửa hàng Honda Tùng — Sửa chữa, Bảo dưỡng & Phụ tùng Xe máy"
+      content="Honda Tung Workshop — Motorcycle Repair, Maintenance & Spare Parts"
     />
     <meta
       property="og:description"
-      content="431 Trần Hưng Đạo, Phường Bồng Sơn, Tỉnh Gia Lai. Sửa chữa, bảo dưỡng và phụ tùng cho xe số, xe tay côn, xe tay ga — Hotline/Zalo: 0988 189 872 / 0919 37 66 83."
+      content="431 Trần Hưng Đạo, Bồng Sơn Ward, Gia Lai Province. Repair, maintenance & spare parts for underbone, manual-clutch, and scooter motorcycles — Hotline/Zalo: 0988 189 872 / 0919 37 66 83."
     />
     <meta property="og:image" content="https://hondatung.store/assets/hero-workshop-1600w.webp" />
     <meta name="theme-color" content="#181A1B" />
@@ -37,10 +37,11 @@
     <script>
       try {
         var t = localStorage.getItem('honda-tung-theme');
-        if (t === 'dark' || t === 'light') {
-          document.documentElement.dataset.theme = t;
-        }
-      } catch (e) {}
+        document.documentElement.dataset.theme =
+          t === 'light' || t === 'dark' ? t : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
     </script>
   </head>
   <body class="bg-[#F5F6F3] text-[#161819] dark:bg-[#141617] dark:text-[#F5F6F3] antialiased selection:bg-[#B82925] selection:text-[#F5F6F3] transition-colors duration-200">
