@@ -34,8 +34,16 @@
       imagesizes="100vw"
       fetchpriority="high"
     />
+    <script>
+      try {
+        var t = localStorage.getItem('honda-tung-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#F5F6F3] text-[#161819] antialiased selection:bg-[#B82925] selection:text-[#F5F6F3]">
+  <body class="bg-[#F5F6F3] text-[#161819] dark:bg-[#141617] dark:text-[#F5F6F3] antialiased selection:bg-[#B82925] selection:text-[#F5F6F3] transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

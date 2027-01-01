@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -23,6 +24,13 @@
     font-family: var(--font-sans);
     background-color: var(--color-plaster);
     color: var(--color-ink);
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    background-color: #141617;
+    color: #F5F6F3;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -50,4 +58,3 @@
     object-position: var(--focal-desktop, 50% 50%);
   }
 }
-

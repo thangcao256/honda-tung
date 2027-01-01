@@ -5,7 +5,7 @@ import { ContactSection } from './components/ContactSection';
 import { FloatingActions } from './components/FloatingActions';
 import { Footer } from './components/Footer';
 import { GallerySection } from './components/GallerySection';
-import { Header } from './components/Header';
+import { Header, type ThemeMode } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { LightboxModal } from './components/LightboxModal';
 import { ServicesSection } from './components/ServicesSection';
@@ -24,6 +24,19 @@ import type {
 const AdminPage = lazy(() => import('./components/AdminPage'));
 
 const STORAGE_KEY = 'honda-tung-locale';
+const THEME_STORAGE_KEY = 'honda-tung-theme';
+
+function getInitialTheme(): ThemeMode {
+  try {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === 'dark' || stored === 'light') {
+      return stored;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'light';
+}
 
 function getInitialLocale(): Locale {
   try {
@@ -49,11 +62,25 @@ function isAdminPath(pathname: string): boolean {
 export function App() {
   const [pathname, setPathname] = useState<string>(() => window.location.pathname);
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [lightboxAssetId, setLightboxAssetId] =
     useState<WorkshopAssetId | null>(null);
   const [remoteOverride, setRemoteOverride] = useState<SiteOverridePayload | null>(
     null,
   );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   useEffect(() => {
     const onPopState = () => setPathname(window.location.pathname);
@@ -132,7 +159,7 @@ export function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#F5F6F3] text-[#161819]">
+        <div className="min-h-screen bg-[#F5F6F3] text-[#161819] transition-colors duration-200 dark:bg-[#141617] dark:text-[#F5F6F3]">
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-[#B82925] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F5F6F3]"
@@ -143,6 +170,8 @@ export function App() {
           <Header
             locale={locale}
             onChangeLocale={setLocale}
+            theme={theme}
+            onToggleTheme={handleToggleTheme}
             copy={copy}
             phones={sharedContact.phones}
           />

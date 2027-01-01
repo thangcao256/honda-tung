@@ -1,17 +1,28 @@
 import { useEffect, useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
+import { Menu, Moon, Phone, Sun, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
 import type { Locale, LocalizedSiteContent, PhoneContact } from '../config/site.config';
 
+export type ThemeMode = 'light' | 'dark';
+
 interface HeaderProps {
   locale: Locale;
   onChangeLocale: (locale: Locale) => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
   copy: LocalizedSiteContent;
   phones: PhoneContact[];
 }
 
-export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
+export function Header({
+  locale,
+  onChangeLocale,
+  theme,
+  onToggleTheme,
+  copy,
+  phones,
+}: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -33,17 +44,21 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const isLightSurface = scrolled || menuOpen;
+  const isSolidSurface = scrolled || menuOpen;
+  const themeLabel =
+    theme === 'dark'
+      ? copy.a11y.switchToLightLabel
+      : copy.a11y.switchToDarkLabel;
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        isLightSurface
-          ? 'border-b border-[#D6D9D3] bg-[#F5F6F3]/95 text-[#161819] backdrop-blur-md'
+        isSolidSurface
+          ? 'border-b border-[#D6D9D3] bg-[#F5F6F3]/95 text-[#161819] backdrop-blur-md dark:border-[#2C3135] dark:bg-[#141617]/95 dark:text-[#F5F6F3]'
           : 'border-b border-transparent bg-gradient-to-b from-[#161819]/75 via-[#161819]/35 to-transparent text-[#F5F6F3]'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 md:h-20 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6 md:h-20 lg:px-10">
         <a
           href="#hero"
           onClick={() => setMenuOpen(false)}
@@ -59,7 +74,9 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
             </span>
             <span
               className={`mt-1 hidden font-mono text-[10px] uppercase tracking-[0.14em] sm:block ${
-                isLightSurface ? 'text-[#5A5F62]' : 'text-[#F5F6F3]/80'
+                isSolidSurface
+                  ? 'text-[#5A5F62] dark:text-[#9AA1A6]'
+                  : 'text-[#F5F6F3]/80'
               }`}
             >
               {copy.brand.headerSubtitle}
@@ -67,7 +84,7 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
           </span>
         </a>
 
-        <div className="flex items-center gap-3 md:gap-7">
+        <div className="flex items-center gap-2 sm:gap-3 md:gap-6">
           <nav
             aria-label={copy.a11y.mainNavLabel}
             className="hidden items-center gap-7 md:flex"
@@ -77,8 +94,8 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={`relative py-1 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B82925] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-[#B82925] after:transition-transform after:duration-200 hover:after:scale-x-100 ${
-                  isLightSurface
-                    ? 'text-[#161819]/85 hover:text-[#161819]'
+                  isSolidSurface
+                    ? 'text-[#161819]/85 hover:text-[#161819] dark:text-[#F5F6F3]/85 dark:hover:text-[#F5F6F3]'
                     : 'text-[#F5F6F3]/90 hover:text-[#F5F6F3]'
                 }`}
               >
@@ -87,12 +104,30 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
             ))}
           </nav>
 
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className={`inline-flex h-[36px] w-[36px] items-center justify-center rounded-[2px] border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B82925] ${
+              isSolidSurface
+                ? 'border-[#D6D9D3] bg-[#ECEEE9] text-[#161819] hover:border-[#849C84] dark:border-[#2C3135] dark:bg-[#1B1E20] dark:text-[#F5F6F3] dark:hover:border-[#C99D28]'
+                : 'border-[#F5F6F3]/30 bg-[#181A1B]/55 text-[#F5F6F3] backdrop-blur-xs hover:border-[#F5F6F3]/70'
+            }`}
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-[#C99D28]" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
           <div
             role="group"
             aria-label={copy.a11y.languageGroupLabel}
             className={`inline-flex items-center rounded-[2px] border p-0.5 font-mono text-xs ${
-              isLightSurface
-                ? 'border-[#D6D9D3] bg-[#ECEEE9]'
+              isSolidSurface
+                ? 'border-[#D6D9D3] bg-[#ECEEE9] dark:border-[#2C3135] dark:bg-[#1B1E20]'
                 : 'border-[#F5F6F3]/30 bg-[#181A1B]/55 backdrop-blur-xs'
             }`}
           >
@@ -106,11 +141,11 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
                   onClick={() => onChangeLocale(code)}
                   className={`min-h-[30px] rounded-[1px] px-2.5 py-1 uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#B82925] ${
                     active
-                      ? isLightSurface
-                        ? 'bg-[#181A1B] font-semibold text-[#F5F6F3]'
+                      ? isSolidSurface
+                        ? 'bg-[#181A1B] font-semibold text-[#F5F6F3] dark:bg-[#F5F6F3] dark:text-[#161819]'
                         : 'bg-[#F5F6F3] font-semibold text-[#161819]'
-                      : isLightSurface
-                        ? 'text-[#5A5F62] hover:text-[#161819]'
+                      : isSolidSurface
+                        ? 'text-[#5A5F62] hover:text-[#161819] dark:text-[#9AA1A6] dark:hover:text-[#F5F6F3]'
                         : 'text-[#F5F6F3]/75 hover:text-[#F5F6F3]'
                   }`}
                 >
@@ -129,8 +164,8 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
               menuOpen ? copy.a11y.closeMenuLabel : copy.a11y.openMenuLabel
             }
             className={`inline-flex h-11 w-11 items-center justify-center rounded-[2px] border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B82925] md:hidden ${
-              isLightSurface
-                ? 'border-[#D6D9D3] text-[#161819] hover:bg-[#ECEEE9]'
+              isSolidSurface
+                ? 'border-[#D6D9D3] text-[#161819] hover:bg-[#ECEEE9] dark:border-[#2C3135] dark:text-[#F5F6F3] dark:hover:bg-[#1B1E20]'
                 : 'border-[#F5F6F3]/30 text-[#F5F6F3] hover:bg-[#161819]/40'
             }`}
           >
@@ -148,7 +183,7 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[#D6D9D3] bg-[#F5F6F3] md:hidden"
+            className="overflow-hidden border-t border-[#D6D9D3] bg-[#F5F6F3] dark:border-[#2C3135] dark:bg-[#141617] md:hidden"
           >
             <div className="mx-auto flex max-w-[1400px] flex-col px-4 py-3 sm:px-6">
               {copy.navigation.map((item, idx) => (
@@ -156,10 +191,10 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-[48px] items-center justify-between border-b border-[#D6D9D3]/70 py-3 text-base font-medium text-[#161819] active:text-[#B82925]"
+                  className="flex min-h-[48px] items-center justify-between border-b border-[#D6D9D3]/70 py-3 text-base font-medium text-[#161819] active:text-[#B82925] dark:border-[#2C3135] dark:text-[#F5F6F3]"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-[#5A5F62]">
+                  <span className="font-mono text-xs text-[#5A5F62] dark:text-[#9AA1A6]">
                     0{idx + 1}
                   </span>
                 </a>
@@ -181,7 +216,7 @@ export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMenuOpen(false)}
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-[2px] border border-[#D6D9D3] bg-[#ECEEE9] px-4 font-mono text-xs font-semibold text-[#161819]"
+                      className="inline-flex min-h-[46px] items-center justify-center rounded-[2px] border border-[#D6D9D3] bg-[#ECEEE9] px-4 font-mono text-xs font-semibold text-[#161819] dark:border-[#2C3135] dark:bg-[#1B1E20] dark:text-[#F5F6F3]"
                     >
                       Zalo
                     </a>

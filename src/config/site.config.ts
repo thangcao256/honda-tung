@@ -91,6 +91,8 @@ export interface LocalizedSiteContent {
     mapIframeTitle: string;
     floatingZaloLabel: string;
     floatingTopLabel: string;
+    switchToDarkLabel: string;
+    switchToLightLabel: string;
   };
   brand: {
     shortName: string;
@@ -287,6 +289,8 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       mapIframeTitle: 'Bản đồ Google Maps vị trí Cửa hàng HONDA TÙNG',
       floatingZaloLabel: 'Mở danh sách Zalo cửa hàng (0988 189 872 / 0919 37 66 83)',
       floatingTopLabel: 'Cuộn lên đầu trang',
+      switchToDarkLabel: 'Chuyển sang chế độ tối',
+      switchToLightLabel: 'Chuyển sang chế độ sáng',
     },
     brand: {
       shortName: 'Honda Tùng',
@@ -523,6 +527,8 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       mapIframeTitle: 'Google Maps location for HONDA TÙNG Workshop',
       floatingZaloLabel: 'Choose workshop Zalo number (0988 189 872 / 0919 37 66 83)',
       floatingTopLabel: 'Scroll back to top',
+      switchToDarkLabel: 'Switch to dark mode',
+      switchToLightLabel: 'Switch to light mode',
     },
     brand: {
       shortName: 'Honda Tùng',
