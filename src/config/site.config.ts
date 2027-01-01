@@ -507,9 +507,9 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
   },
   en: {
     meta: {
-      title: 'Honda Tùng Workshop — Motorcycle Repair, Maintenance & Spare Parts',
+      title: 'Honda Tung Workshop — Motorcycle Repair, Maintenance & Spare Parts',
       description:
-        'Introduction website for Honda Tùng family motorcycle repair workshop at 431 Trần Hưng Đạo, Bồng Sơn Ward, Gia Lai Province — Hotline/Zalo: 0988 189 872 / 0919 37 66 83.',
+        'Introduction website for Honda Tung family motorcycle repair workshop at 431 Trần Hưng Đạo, Bồng Sơn Ward, Gia Lai Province — Hotline/Zalo: 0988 189 872 / 0919 37 66 83.',
     },
     a11y: {
       skipToContent: 'Skip navigation and jump to main content',
@@ -524,15 +524,15 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       nextImageLabel: 'Next photo',
       equipmentListboxLabel: 'List of 12 workshop equipment items',
       zoomEquipmentPrefix: 'Enlarge scene containing',
-      mapIframeTitle: 'Google Maps location for HONDA TÙNG Workshop',
+      mapIframeTitle: 'Google Maps location for HONDA TUNG Workshop',
       floatingZaloLabel: 'Choose workshop Zalo number (0988 189 872 / 0919 37 66 83)',
       floatingTopLabel: 'Scroll back to top',
       switchToDarkLabel: 'Switch to dark mode',
       switchToLightLabel: 'Switch to light mode',
     },
     brand: {
-      shortName: 'Honda Tùng',
-      fullName: 'Honda Tùng Workshop',
+      shortName: 'Honda Tung',
+      fullName: 'Honda Tung Workshop',
       headerSubtitle: 'Motorcycle Repair & Parts',
       illustrativeNotice:
         'Workshop imagery on this site consists of illustrative architectural renders of the family motorcycle workshop; the physical space may vary over time.',
@@ -557,7 +557,7 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       sectionLabel: 'About the Workshop',
       headline: 'An orderly family workshop focused on careful, transparent work',
       paragraphs: [
-        'Honda Tùng operates as a family-owned motorcycle repair and spare parts workshop, prioritizing tidy workbays and straightforward communication with every rider.',
+        'Honda Tung operates as a family-owned motorcycle repair and spare parts workshop, prioritizing tidy workbays and straightforward communication with every rider.',
         'From the glass-front parts cabinet and lubricants to the mechanical workbench, air compressor, and tire changer, every tool is arranged around two SERVICE BAY zones for smooth inspection and maintenance.',
       ],
       principles: [
@@ -723,7 +723,7 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
         value: '431 Trần Hưng Đạo, Bồng Sơn Ward, Gia Lai Province',
         coordinatesLabel: 'Google Maps Coordinates',
         directionHint: 'Street-front workshop with convenient space to pull up right outside the folding gate.',
-        openMapLabel: 'Open HONDA TÙNG on Google Maps',
+        openMapLabel: 'Open HONDA TUNG on Google Maps',
       },
       phone: {
         label: 'Hotline / Zalo',
@@ -734,7 +734,7 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
     },
     footer: {
       note: 'Workshop introduction website presenting environment, opening hours, and repair services for underbone, manual-clutch, and scooter motorcycles.',
-      copyrightHolder: 'Honda Tùng Workshop',
+      copyrightHolder: 'Honda Tung Workshop',
       backToTop: 'Back to top',
       quickLinksTitle: 'Navigation',
       contactTitle: 'Address & Contact',
