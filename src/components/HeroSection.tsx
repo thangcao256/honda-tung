@@ -66,14 +66,40 @@ export function HeroSection({ copy, heroAsset }: HeroSectionProps) {
               {copy.hero.headline}
             </m.h1>
 
-            <m.p
+            <m.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.36, ease: EDITORIAL_EASE }}
-              className="mt-4 max-w-2xl text-sm leading-relaxed text-[#F5F6F3]/85 sm:text-base lg:text-[1.0625rem]"
+              className="mt-5 max-w-xl border-l-2 border-[#C99D28] bg-[#141617]/55 px-4 py-3 backdrop-blur-xs"
             >
-              {copy.hero.subheadline}
-            </m.p>
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C99D28]">
+                <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{copy.contact.workingHoursTitle}</span>
+              </div>
+              <div className="mt-1.5 space-y-1">
+                {copy.contact.workingHours.map((row, idx) => (
+                  <div
+                    key={idx}
+                    className={
+                      idx === 0
+                        ? 'flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-sm sm:text-base'
+                        : 'text-xs leading-relaxed text-[#F5F6F3]/75 sm:text-[13px]'
+                    }
+                  >
+                    {idx === 0 ? (
+                      <>
+                        <span className="font-mono font-semibold tabular-nums text-[#F5F6F3]">
+                          {row.hours}
+                        </span>
+                        <span className="text-[#F5F6F3]/85">· {row.days}</span>
+                      </>
+                    ) : (
+                      <span>{row.hours}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </m.div>
 
             <m.div
               initial={{ opacity: 0, y: 14 }}
