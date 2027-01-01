@@ -466,18 +466,12 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       workingHoursTitle: 'Thời gian làm việc',
       workingHours: [
         {
-          days: 'Thứ 2 – Thứ 7',
-          hours: '[07:30 – 19:00 — Cập nhật giờ thực tế]',
-          statusNote: 'Giờ mở cửa dự kiến',
+          days: 'Hằng ngày',
+          hours: '07:00 – 17:00',
         },
         {
-          days: 'Chủ nhật',
-          hours: '[08:00 – 17:00 — Cập nhật giờ thực tế]',
-          statusNote: 'Cập nhật theo lịch tiệm',
-        },
-        {
-          days: 'Ngày lễ / Nghỉ đột xuất',
-          hours: 'Gọi 0988 189 872 / 0919 37 66 83 trước khi qua',
+          days: 'Lưu ý',
+          hours: 'Trừ những ngày lễ và thực tế phát sinh ngoài dự kiến',
         },
       ],
       address: {
@@ -704,18 +698,12 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       workingHoursTitle: 'Opening Hours',
       workingHours: [
         {
-          days: 'Monday – Saturday',
-          hours: '[07:30 – 19:00 — Update actual hours]',
-          statusNote: 'Placeholder schedule',
+          days: 'Daily',
+          hours: '07:00 – 17:00',
         },
         {
-          days: 'Sunday',
-          hours: '[08:00 – 17:00 — Update actual hours]',
-          statusNote: 'Update per shop schedule',
-        },
-        {
-          days: 'Public Holidays',
-          hours: 'Call 0988 189 872 / 0919 37 66 83 before visiting',
+          days: 'Note',
+          hours: 'Excluding public holidays and unforeseen circumstances',
         },
       ],
       address: {
