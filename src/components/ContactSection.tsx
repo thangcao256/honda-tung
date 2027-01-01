@@ -1,16 +1,22 @@
 import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
-import type { LocalizedSiteContent } from '../config/site.config';
-import { SHARED_SITE_CONFIG } from '../config/site.config';
+import type { LocalizedSiteContent, PhoneContact } from '../config/site.config';
 import { Reveal } from './MotionPrimitives';
+
+export interface ResolvedContactConfig {
+  coordinates: string;
+  mapUrl: string;
+  mapEmbedUrl: string;
+  phones: PhoneContact[];
+}
 
 interface ContactSectionProps {
   copy: LocalizedSiteContent;
+  sharedContact: ResolvedContactConfig;
 }
 
-export function ContactSection({ copy }: ContactSectionProps) {
+export function ContactSection({ copy, sharedContact }: ContactSectionProps) {
   const { address, phone, workingHours, workingHoursTitle, placeholderNotice } =
     copy.contact;
-  const sharedContact = SHARED_SITE_CONFIG.contact;
 
   return (
     <section

@@ -2,16 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, ExternalLink, MessageCircle, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
-import type { LocalizedSiteContent } from '../config/site.config';
-import { SHARED_SITE_CONFIG } from '../config/site.config';
+import type { LocalizedSiteContent, PhoneContact } from '../config/site.config';
 import { EDITORIAL_EASE } from './MotionPrimitives';
 
 interface FloatingActionsProps {
   copy: LocalizedSiteContent;
+  phones: PhoneContact[];
   hidden?: boolean;
 }
 
-export function FloatingActions({ copy, hidden = false }: FloatingActionsProps) {
+export function FloatingActions({
+  copy,
+  phones,
+  hidden = false,
+}: FloatingActionsProps) {
   const [showOnTop, setShowOnTop] = useState(false);
   const [zaloOpen, setZaloOpen] = useState(false);
   const zaloContainerRef = useRef<HTMLDivElement | null>(null);
@@ -84,7 +88,7 @@ export function FloatingActions({ copy, hidden = false }: FloatingActionsProps) 
                 {copy.contact.phone.zaloPickerTitle}
               </div>
               <div className="divide-y divide-[#2E3234]">
-                {SHARED_SITE_CONFIG.contact.phones.map((item) => (
+                {phones.map((item) => (
                   <a
                     key={item.display}
                     role="menuitem"

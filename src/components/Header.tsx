@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
-import type { Locale, LocalizedSiteContent } from '../config/site.config';
-import { SHARED_SITE_CONFIG } from '../config/site.config';
+import type { Locale, LocalizedSiteContent, PhoneContact } from '../config/site.config';
 
 interface HeaderProps {
   locale: Locale;
   onChangeLocale: (locale: Locale) => void;
   copy: LocalizedSiteContent;
+  phones: PhoneContact[];
 }
 
-export function Header({ locale, onChangeLocale, copy }: HeaderProps) {
+export function Header({ locale, onChangeLocale, copy, phones }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -166,7 +166,7 @@ export function Header({ locale, onChangeLocale, copy }: HeaderProps) {
               ))}
 
               <div className="grid grid-cols-1 gap-2 pt-3 pb-2">
-                {SHARED_SITE_CONFIG.contact.phones.map((item) => (
+                {phones.map((item) => (
                   <div key={item.display} className="grid grid-cols-[1fr_auto] gap-2">
                     <a
                       href={item.telHref}

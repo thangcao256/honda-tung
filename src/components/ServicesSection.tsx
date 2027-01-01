@@ -3,20 +3,17 @@ import { ArrowUpRight, Search, X } from 'lucide-react';
 import type {
   Locale,
   LocalizedSiteContent,
-  ResponsiveImageAsset,
   ServiceGroupConfig,
   VehicleFilter,
   VehicleType,
-  WorkshopAssetId,
 } from '../config/site.config';
+import { MediaPicture } from './MediaPicture';
 import { Reveal } from './MotionPrimitives';
-import { ResponsivePicture } from './ResponsivePicture';
 import { ServiceDetailModal } from './ServiceDetailModal';
 
 interface ServicesSectionProps {
   locale: Locale;
   copy: LocalizedSiteContent;
-  assets: Record<WorkshopAssetId, ResponsiveImageAsset>;
   serviceGroups: ServiceGroupConfig[];
 }
 
@@ -34,7 +31,6 @@ function normalizeText(input: string): string {
 export function ServicesSection({
   locale,
   copy,
-  assets,
   serviceGroups,
 }: ServicesSectionProps) {
   const [vehicleFilter, setVehicleFilter] = useState<VehicleFilter>('all');
@@ -215,10 +211,13 @@ export function ServicesSection({
                   className="group flex h-full flex-col overflow-hidden rounded-[2px] border border-[#D6D9D3] bg-[#F5F6F3] text-left transition-colors duration-200 hover:border-[#849C84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B82925]"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#D6D9D3] bg-[#181A1B]">
-                    <ResponsivePicture
-                      asset={assets[group.assetId]}
+                    <MediaPicture
+                      slug={group.imageSlug}
+                      widths={group.imageWidths}
+                      width={1344}
+                      height={756}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      customObjectPosition={group.imageFocalPosition}
+                      objectPosition={group.imageFocalPosition}
                       alt={`${group.titleVi} — ${group.titleEn}`}
                       imgClassName="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
@@ -295,7 +294,6 @@ export function ServicesSection({
       <ServiceDetailModal
         locale={locale}
         copy={copy}
-        assets={assets}
         group={activeModalGroup}
         initialVehicleFilter={vehicleFilter}
         onClose={() => setActiveGroupCode(null)}

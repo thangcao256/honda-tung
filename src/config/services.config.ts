@@ -26,6 +26,8 @@ export interface ServiceGroupConfig {
   titleEn: string;
   shortDesc: LocalizedText;
   assetId: WorkshopImageId;
+  imageSlug: string;
+  imageWidths: readonly number[];
   imageFocalPosition: string;
   items: ServiceTaskConfig[];
 }
@@ -51,7 +53,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Replacement and servicing of engine oil, scooter gear oil, brake fluid, coolant, and fork oil matched to each bike.',
     },
     assetId: 'workshop-parts-bench',
-    imageFocalPosition: '58% 48%',
+    imageSlug: 'sv-01-oil-fluid',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       {
         id: 'sv01_01',
@@ -111,7 +115,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Tube and tubeless tire patching, tire machine mounting, wheel bearings, and spoke/rim servicing.',
     },
     assetId: 'workshop-service-bay',
-    imageFocalPosition: '36% 62%',
+    imageSlug: 'sv-02-tire-wheel',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       {
         id: 'sv02_01',
@@ -197,6 +203,8 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Inspection, cleaning, and replacement for hydraulic disc and mechanical drum brake components.',
     },
     assetId: 'workshop-service-bay',
+    imageSlug: 'workshop-service-bay',
+    imageWidths: [640, 1024, 1600],
     imageFocalPosition: '68% 68%',
     items: [
       {
@@ -272,7 +280,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Chain, sprocket, and clutch servicing for underbones/manual bikes, or CVT belt and roller servicing for scooters.',
     },
     assetId: 'workshop-service-bay',
-    imageFocalPosition: '18% 52%',
+    imageSlug: 'eq-08-repair-tools',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       {
         id: 'sv04_01',
@@ -394,7 +404,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Top-end and mechanical engine diagnosis, valve clearance adjustment, gasket sealing, and engine rebuilding.',
     },
     assetId: 'workshop-parts-bench',
-    imageFocalPosition: '80% 62%',
+    imageSlug: 'eq-04-bench-vise',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       {
         id: 'sv05_01',
@@ -501,7 +513,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Carburetor or FI injector and throttle-body servicing, air/fuel filter replacement, and fuel-economy inspection.',
     },
     assetId: 'workshop-service-bay',
-    imageFocalPosition: '42% 36%',
+    imageSlug: 'eq-07-air-hose',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       {
         id: 'sv06_01',
@@ -580,7 +594,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Battery testing and charging, starter, ignition, charging circuit, wiring harness, lighting, and lock repair.',
     },
     assetId: 'workshop-service-bay',
-    imageFocalPosition: '14% 78%',
+    imageSlug: 'sv-07-electrical-battery',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       {
         id: 'sv07_01',
@@ -707,7 +723,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Front fork seal and oil servicing, steering stem bearing replacement, and handling stability adjustments.',
     },
     assetId: 'hero-workshop',
-    imageFocalPosition: '50% 62%',
+    imageSlug: 'sv-08-suspension-steering',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       {
         id: 'sv08_01',
@@ -793,7 +811,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Body panel replacement, decals, seat reupholstery, and exterior restoration for aging motorcycles.',
     },
     assetId: 'hero-workshop',
-    imageFocalPosition: '44% 60%',
+    imageSlug: 'sv-09-restoration',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       { id: 'sv09_01', enabled: true, label: { vi: 'Thay dàn áo xe', en: 'Body fairing panel replacement' }, vehicleTypes: ALL_VEHICLES },
       { id: 'sv09_02', enabled: true, label: { vi: 'Phục hồi dàn áo nhựa', en: 'Plastic fairing restoration' }, vehicleTypes: ALL_VEHICLES },
@@ -823,6 +843,8 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Exterior washing, engine and underbody degreasing, chain/wheel cleaning, and trim conditioning.',
     },
     assetId: 'hero-workshop',
+    imageSlug: 'hero-workshop',
+    imageWidths: [640, 1024, 1600],
     imageFocalPosition: '56% 60%',
     items: [
       { id: 'sv10_01', enabled: true, label: { vi: 'Rửa xe', en: 'Standard motorcycle wash' }, vehicleTypes: ALL_VEHICLES },
@@ -849,7 +871,9 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Replacement of everyday wear components and traffic-compliant utility accessories.',
     },
     assetId: 'workshop-parts-bench',
-    imageFocalPosition: '62% 54%',
+    imageSlug: 'eq-10-spare-parts-cabinet',
+    imageWidths: [640, 1024],
+    imageFocalPosition: '50% 50%',
     items: [
       { id: 'sv11_01', enabled: true, label: { vi: 'Thay gương chiếu hậu', en: 'Rearview mirror replacement' }, vehicleTypes: ALL_VEHICLES },
       { id: 'sv11_02', enabled: true, label: { vi: 'Thay tay thắng', en: 'Brake lever replacement' }, vehicleTypes: ALL_VEHICLES },
@@ -889,6 +913,8 @@ export const SERVICE_GROUPS_CONFIG: ServiceGroupConfig[] = [
       en: 'Multi-point safety inspection for routine upkeep, long-distance rides, or pre-purchase used-bike checks.',
     },
     assetId: 'hero-workshop',
+    imageSlug: 'hero-workshop',
+    imageWidths: [640, 1024, 1600],
     imageFocalPosition: '50% 60%',
     items: [
       { id: 'sv12_01', enabled: true, label: { vi: 'Kiểm tra động cơ', en: 'Engine condition check' }, vehicleTypes: ALL_VEHICLES },

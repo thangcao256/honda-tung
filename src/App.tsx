@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
@@ -11,6 +11,17 @@ import { LightboxModal } from './components/LightboxModal';
 import { ServicesSection } from './components/ServicesSection';
 import type { Locale, WorkshopAssetId } from './config/site.config';
 import { getSiteContent } from './config/site.config';
+import {
+  applyLocalizedOverride,
+  applyServiceOverrides,
+  applySharedContactOverride,
+} from './lib/configOverride';
+import type {
+  PublicConfigResponse,
+  SiteOverridePayload,
+} from './types/siteOverride';
+
+const AdminPage = lazy(() => import('./components/AdminPage'));
 
 const STORAGE_KEY = 'honda-tung-locale';
 
@@ -31,30 +42,91 @@ function getInitialLocale(): Locale {
   return 'vi';
 }
 
+function isAdminPath(pathname: string): boolean {
+  return pathname === '/admin' || pathname === '/admin/';
+}
+
 export function App() {
+  const [pathname, setPathname] = useState<string>(() => window.location.pathname);
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
   const [lightboxAssetId, setLightboxAssetId] =
     useState<WorkshopAssetId | null>(null);
+  const [remoteOverride, setRemoteOverride] = useState<SiteOverridePayload | null>(
+    null,
+  );
 
-  const { copy, assets, equipment, serviceGroups } = getSiteContent(locale);
-  const [selectedEquipmentId, setSelectedEquipmentId] = useState<string>(
-    equipment[0].id,
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (isAdminPath(pathname)) return;
+    let active = true;
+
+    fetch('/api/config')
+      .then((res) => (res.ok ? (res.json() as Promise<PublicConfigResponse>) : null))
+      .then((data) => {
+        if (active && data?.config) {
+          setRemoteOverride(data.config);
+        }
+      })
+      .catch(() => {
+        // Fallback silently to default site.config.ts when offline or without Worker
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  const base = useMemo(() => getSiteContent(locale), [locale]);
+  const copy = useMemo(
+    () => applyLocalizedOverride(locale, base.copy, remoteOverride),
+    [locale, base.copy, remoteOverride],
+  );
+  const serviceGroups = useMemo(
+    () => applyServiceOverrides(base.serviceGroups, remoteOverride),
+    [base.serviceGroups, remoteOverride],
+  );
+  const sharedContact = useMemo(
+    () => applySharedContactOverride(remoteOverride),
+    [remoteOverride],
   );
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = copy.meta.title;
+    if (!isAdminPath(pathname)) {
+      document.title = copy.meta.title;
+    } else {
+      document.title = `${copy.brand.shortName} — Quản trị cấu hình`;
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, locale);
     } catch {
       // Ignore storage write errors
     }
-  }, [locale, copy.meta.title]);
+  }, [locale, copy.meta.title, copy.brand.shortName, pathname]);
+
+  if (isAdminPath(pathname)) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#F5F6F3] font-mono text-xs text-[#5A5F62]">
+            Đang tải trang quản trị...
+          </div>
+        }
+      >
+        <AdminPage />
+      </Suspense>
+    );
+  }
 
   const orderedScenes = [
-    assets['hero-workshop'],
-    assets['workshop-service-bay'],
-    assets['workshop-parts-bench'],
+    base.assets['hero-workshop'],
+    base.assets['workshop-service-bay'],
+    base.assets['workshop-parts-bench'],
   ];
 
   return (
@@ -72,39 +144,38 @@ export function App() {
             locale={locale}
             onChangeLocale={setLocale}
             copy={copy}
+            phones={sharedContact.phones}
           />
 
           <main id="main-content">
             <HeroSection
               copy={copy}
-              heroAsset={assets['hero-workshop']}
+              heroAsset={base.assets['hero-workshop']}
             />
             <AboutSection
               copy={copy}
-              aboutAsset={assets[copy.about.assetId]}
+              aboutAsset={base.assets[copy.about.assetId]}
               onOpenLightbox={setLightboxAssetId}
             />
             <ServicesSection
               locale={locale}
               copy={copy}
-              assets={assets}
               serviceGroups={serviceGroups}
             />
             <GallerySection
               copy={copy}
-              assets={assets}
-              equipment={equipment}
-              selectedEquipmentId={selectedEquipmentId}
-              onSelectEquipment={setSelectedEquipmentId}
+              assets={base.assets}
+              equipment={base.equipment}
               onOpenLightbox={setLightboxAssetId}
             />
-            <ContactSection copy={copy} />
+            <ContactSection copy={copy} sharedContact={sharedContact} />
           </main>
 
-          <Footer copy={copy} />
+          <Footer copy={copy} sharedContact={sharedContact} />
 
           <FloatingActions
             copy={copy}
+            phones={sharedContact.phones}
             hidden={lightboxAssetId !== null}
           />
 

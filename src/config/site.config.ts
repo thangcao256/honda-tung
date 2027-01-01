@@ -12,6 +12,7 @@ export type {
   VehicleFilter,
   VehicleType,
 };
+export { SERVICE_GROUPS_CONFIG };
 
 export type Locale = 'vi' | 'en';
 
@@ -43,6 +44,7 @@ export type ResponsiveImageAsset = AssetGeometry & LocalizedAssetCopy;
 export interface EquipmentGeometry {
   id: string;
   assetId: WorkshopAssetId;
+  imageSlug: string;
   hotspot: {
     x: number;
     y: number;
@@ -180,6 +182,11 @@ export interface LocalizedSiteContent {
     note: string;
     copyrightHolder: string;
     backToTop: string;
+    quickLinksTitle: string;
+    contactTitle: string;
+    hoursTitle: string;
+    mapLinkLabel: string;
+    adminLabel: string;
   };
 }
 
@@ -223,18 +230,18 @@ export const SHARED_SITE_CONFIG = {
     },
   } satisfies Record<WorkshopAssetId, AssetGeometry>,
   equipmentGeometry: [
-    { id: 'EQ_01', assetId: 'workshop-service-bay', hotspot: { x: 41, y: 63 } },
-    { id: 'EQ_02', assetId: 'workshop-parts-bench', hotspot: { x: 17, y: 75 } },
-    { id: 'EQ_03', assetId: 'workshop-parts-bench', hotspot: { x: 7, y: 49 } },
-    { id: 'EQ_04', assetId: 'workshop-parts-bench', hotspot: { x: 81, y: 60 } },
-    { id: 'EQ_05', assetId: 'workshop-parts-bench', hotspot: { x: 39, y: 66 } },
-    { id: 'EQ_06', assetId: 'workshop-parts-bench', hotspot: { x: 89, y: 72 } },
-    { id: 'EQ_07', assetId: 'workshop-service-bay', hotspot: { x: 31, y: 47 } },
-    { id: 'EQ_08', assetId: 'workshop-service-bay', hotspot: { x: 14, y: 52 } },
-    { id: 'EQ_09', assetId: 'workshop-parts-bench', hotspot: { x: 63, y: 23 } },
-    { id: 'EQ_10', assetId: 'workshop-parts-bench', hotspot: { x: 61, y: 53 } },
-    { id: 'EQ_11', assetId: 'workshop-parts-bench', hotspot: { x: 31, y: 44 } },
-    { id: 'EQ_12', assetId: 'hero-workshop', hotspot: { x: 26, y: 63 } },
+    { id: 'EQ_01', assetId: 'workshop-service-bay', imageSlug: 'eq-01-tire-changer', hotspot: { x: 41, y: 63 } },
+    { id: 'EQ_02', assetId: 'workshop-parts-bench', imageSlug: 'eq-02-air-compressor', hotspot: { x: 17, y: 75 } },
+    { id: 'EQ_03', assetId: 'workshop-parts-bench', imageSlug: 'eq-03-welding-machine', hotspot: { x: 7, y: 49 } },
+    { id: 'EQ_04', assetId: 'workshop-parts-bench', imageSlug: 'eq-04-bench-vise', hotspot: { x: 81, y: 60 } },
+    { id: 'EQ_05', assetId: 'workshop-parts-bench', imageSlug: 'eq-05-tool-trolley', hotspot: { x: 39, y: 66 } },
+    { id: 'EQ_06', assetId: 'workshop-parts-bench', imageSlug: 'eq-06-workbench', hotspot: { x: 89, y: 72 } },
+    { id: 'EQ_07', assetId: 'workshop-service-bay', imageSlug: 'eq-07-air-hose', hotspot: { x: 31, y: 47 } },
+    { id: 'EQ_08', assetId: 'workshop-service-bay', imageSlug: 'eq-08-repair-tools', hotspot: { x: 14, y: 52 } },
+    { id: 'EQ_09', assetId: 'workshop-parts-bench', imageSlug: 'eq-09-tire-rack', hotspot: { x: 63, y: 23 } },
+    { id: 'EQ_10', assetId: 'workshop-parts-bench', imageSlug: 'eq-10-spare-parts-cabinet', hotspot: { x: 61, y: 53 } },
+    { id: 'EQ_11', assetId: 'workshop-parts-bench', imageSlug: 'eq-11-storage-rack', hotspot: { x: 31, y: 44 } },
+    { id: 'EQ_12', assetId: 'hero-workshop', imageSlug: 'eq-12-tool-cabinet', hotspot: { x: 26, y: 63 } },
   ] satisfies EquipmentGeometry[],
   contact: {
     coordinates: '14.4247323° N, 109.0044439° E',
@@ -484,9 +491,14 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       },
     },
     footer: {
-      note: 'Website giới thiệu không gian, thời gian làm việc và dịch vụ sửa chữa xe máy.',
+      note: 'Website giới thiệu không gian, thời gian làm việc và dịch vụ sửa chữa xe máy cho xe số, xe tay côn và xe tay ga.',
       copyrightHolder: 'Cửa hàng Honda Tùng',
       backToTop: 'Lên đầu trang',
+      quickLinksTitle: 'Điều hướng',
+      contactTitle: 'Địa chỉ & Liên hệ',
+      hoursTitle: 'Giờ làm việc',
+      mapLinkLabel: 'Chỉ đường Google Maps',
+      adminLabel: 'Quản trị',
     },
   },
   en: {
@@ -715,9 +727,14 @@ export const LOCALIZED_SITE_CONTENT: Record<Locale, LocalizedSiteContent> = {
       },
     },
     footer: {
-      note: 'Workshop introduction website presenting environment, opening hours, and repair services.',
+      note: 'Workshop introduction website presenting environment, opening hours, and repair services for underbone, manual-clutch, and scooter motorcycles.',
       copyrightHolder: 'Honda Tùng Workshop',
       backToTop: 'Back to top',
+      quickLinksTitle: 'Navigation',
+      contactTitle: 'Address & Contact',
+      hoursTitle: 'Opening Hours',
+      mapLinkLabel: 'Directions on Google Maps',
+      adminLabel: 'Admin',
     },
   },
 };

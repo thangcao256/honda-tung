@@ -1,0 +1,6 @@
+# Local development secrets for Cloudflare Worker (copy to .dev.vars — NEVER commit .dev.vars)
+# In production, set these via:
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put ADMIN_SESSION_SECRET
+ADMIN_PASSWORD=change-me-local-admin-password
+ADMIN_SESSION_SECRET=change-me-to-a-long-random-hex-secret-at-least-32-chars

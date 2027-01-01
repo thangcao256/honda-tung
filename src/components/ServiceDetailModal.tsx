@@ -5,19 +5,16 @@ import * as m from 'motion/react-m';
 import type {
   Locale,
   LocalizedSiteContent,
-  ResponsiveImageAsset,
   ServiceGroupConfig,
   VehicleFilter,
   VehicleType,
-  WorkshopAssetId,
 } from '../config/site.config';
+import { MediaPicture } from './MediaPicture';
 import { EDITORIAL_EASE } from './MotionPrimitives';
-import { ResponsivePicture } from './ResponsivePicture';
 
 interface ServiceDetailModalProps {
   locale: Locale;
   copy: LocalizedSiteContent;
-  assets: Record<WorkshopAssetId, ResponsiveImageAsset>;
   group: ServiceGroupConfig | null;
   initialVehicleFilter: VehicleFilter;
   onClose: () => void;
@@ -28,7 +25,6 @@ const VEHICLE_FILTERS: VehicleFilter[] = ['all', 'xe-so', 'xe-tay-con', 'xe-tay-
 export function ServiceDetailModal({
   locale,
   copy,
-  assets,
   group,
   initialVehicleFilter,
   onClose,
@@ -123,10 +119,13 @@ export function ServiceDetailModal({
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <div className="relative h-40 w-full overflow-hidden border-b border-[#D6D9D3] bg-[#181A1B] sm:h-48">
-                <ResponsivePicture
-                  asset={assets[group.assetId]}
+                <MediaPicture
+                  slug={group.imageSlug}
+                  widths={group.imageWidths}
+                  width={1344}
+                  height={756}
                   sizes="(max-width: 640px) 100vw, 672px"
-                  customObjectPosition={group.imageFocalPosition}
+                  objectPosition={group.imageFocalPosition}
                   alt={`${group.titleVi} — ${group.titleEn}`}
                   imgClassName="h-full w-full object-cover"
                 />

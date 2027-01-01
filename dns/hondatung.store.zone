@@ -1,0 +1,31 @@
+;;
+;; DNS Zone File (RFC-1035 / BIND valid) for hondatung.store
+;; Target Cloudflare Worker: https://honda-tung.thangminhcaoss.workers.dev
+;;
+;; LƯU Ý QUAN TRỌNG:
+;; - Chuẩn DNS (RFC 1034) không cho phép tạo CNAME ở tên miền gốc (@ / apex).
+;; - Bản ghi A `192.0.2.1` bên dưới CHỈ dùng khi bạn import vào Cloudflare DNS
+;;   với trạng thái Proxy (Đám mây cam / Proxied) + gắn Worker Route/Custom Domain.
+;; - KHÔNG dùng `192.0.2.1` trên DNS ngoài Cloudflare (sẽ không truy cập được).
+;; - Cách chuẩn và gọn nhất trên Cloudflare:
+;;   1) Trỏ Nameserver của hondatung.store về Cloudflare Free DNS.
+;;   2) Vào Workers & Pages -> honda-tung -> Settings -> Domains & Routes -> Add -> Custom Domain
+;;      và thêm `hondatung.store` cùng `www.hondatung.store` (Cloudflare tự tạo DNS + SSL,
+;;      không cần import file zone thủ công).
+;;
+
+$ORIGIN hondatung.store.
+$TTL 300
+
+@       3600    IN      SOA     ns1.cloudflare.com. dns.cloudflare.com. (
+                                2027010102 ; Serial
+                                10000      ; Refresh
+                                2400       ; Retry
+                                604800     ; Expire
+                                3600 )     ; Minimum TTL
+
+;; Apex domain placeholder for Cloudflare Proxied Worker Route (enable Orange Cloud)
+@       300     IN      A       192.0.2.1
+
+;; Subdomain www pointing to Cloudflare Worker
+www     300     IN      CNAME   honda-tung.thangminhcaoss.workers.dev.
