@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-plaster: #F5F6F3;
+  --color-concrete: #ECEEE9;
+  --color-charcoal: #181A1B;
+  --color-slate-surface: #222526;
+  --color-ink: #161819;
+  --color-ink-muted: #5A5F62;
+  --color-hairline: #D6D9D3;
+  --color-hairline-dark: #2E3234;
+  --color-workshop-red: #B82925;
+  --color-bay-gold: #C99D28;
+  --color-mint-wall: #849C84;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-plaster);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+}
+
+.workshop-focal-img {
+  object-position: var(--focal-mobile, 50% 50%);
+}
+
+@media (min-width: 768px) {
+  .workshop-focal-img {
+    object-position: var(--focal-desktop, 50% 50%);
+  }
+}
+
